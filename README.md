@@ -1,4 +1,16 @@
-# seirogan.el
+# seirogan
+
+GitHub GraphQL API v4 のスキーマから各言語のネイティブ型定義を自動生成するツール群。
+
+| 言語 | ディレクトリ | 生成物 |
+|---|---|---|
+| Emacs Lisp | ルート (`seirogan.el`) | EIEIO `defclass` |
+| Rust | `seirogan-rs/` | `struct` / `enum` / `trait` |
+| TypeScript | `seirogan-ts/` | `interface` / `enum` / `type` |
+
+---
+
+## Emacs Lisp 版 (seirogan.el)
 
 GitHub GraphQL API v4 のスキーマから EIEIO クラスを自動生成する Emacs Lisp パッケージ。
 
@@ -213,6 +225,113 @@ Emacs 内から:
 ```
 M-x ert RET "seirogan" RET
 ```
+
+---
+
+## Rust 版 (seirogan-rs)
+
+GitHub GraphQL スキーマから Rust の型定義（`struct` / `enum` / `trait`）を自動生成する CLI ツール。
+
+### 変換ルール
+
+| GraphQL 型 | Rust 出力 |
+|---|---|
+| SCALAR | 型エイリアス `type DateTime = String;` |
+| ENUM | `enum` + `impl Display` |
+| INTERFACE | `trait` |
+| OBJECT | `struct` + trait 実装 |
+| UNION | `enum`（タグ付きユニオン、`Box<T>`） |
+| INPUT_OBJECT | `struct` |
+
+### 使い方
+
+```bash
+cd seirogan-rs
+
+# 対話的にスキーマバージョンを選択して生成
+cargo run
+
+# ローカルファイルから生成
+cargo run -- --file ../test/fixtures/mini-schema.json
+
+# 出力先を指定
+cargo run -- --file ../test/fixtures/mini-schema.json --output my_types.rs
+```
+
+### テスト
+
+```bash
+cd seirogan-rs
+cargo test
+```
+
+### 認証
+
+環境変数 `GITHUB_TOKEN` に GitHub Personal Access Token を設定してください。
+
+```bash
+export GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
+```
+
+---
+
+## TypeScript 版 (seirogan-ts)
+
+GitHub GraphQL スキーマから TypeScript の型定義（`interface` / `enum` / `type`）を自動生成する CLI ツール。
+
+### 変換ルール
+
+| GraphQL 型 | TypeScript 出力 |
+|---|---|
+| SCALAR | 型エイリアス `type DateTime = string;` |
+| ENUM | `enum IssueState { Open = "OPEN", ... }` |
+| INTERFACE | `interface` |
+| OBJECT | `interface`（`extends` で継承） |
+| UNION | `type A = B \| C;`（union type） |
+| INPUT_OBJECT | `interface` |
+
+### 使い方
+
+```bash
+cd seirogan-ts
+npm install
+
+# 対話的にスキーマバージョンを選択して生成
+npx tsx src/main.ts
+
+# ローカルファイルから生成
+npx tsx src/main.ts --file ../test/fixtures/mini-schema.json
+
+# 出力先を指定
+npx tsx src/main.ts --file ../test/fixtures/mini-schema.json --output my_types.ts
+```
+
+### テスト
+
+```bash
+cd seirogan-ts
+npm test
+```
+
+### 認証
+
+環境変数 `GITHUB_TOKEN` に GitHub Personal Access Token を設定してください。
+
+```bash
+export GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
+```
+
+---
+
+## 共通情報
+
+### スキーマソース
+
+3 つのバージョンとも、[octokit/graphql-schema](https://github.com/octokit/graphql-schema) リポジトリの `schema.json` を使用しています。REST API でタグ一覧を取得し、対話的にバージョンを選択してからスキーマ JSON をダウンロードします。
+
+### テストフィクスチャ
+
+`test/fixtures/mini-schema.json` を 3 言語で共有しています。SCALAR、ENUM、INTERFACE、UNION、OBJECT、INPUT_OBJECT の全 6 種を含むミニマルなスキーマです。
 
 ## ライセンス
 

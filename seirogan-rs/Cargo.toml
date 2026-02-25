@@ -1,0 +1,18 @@
+[package]
+name = "seirogan"
+version = "0.1.0"
+edition = "2021"
+description = "GitHub GraphQL スキーマから Rust 型定義を自動生成する CLI ツール"
+authors = ["yanqi"]
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["blocking"] }
+clap = { version = "4", features = ["derive"] }
+dialoguer = { version = "0.11", features = ["fuzzy-select"] }
+thiserror = "2"
+heck = "0.5"
+
+[dev-dependencies]
