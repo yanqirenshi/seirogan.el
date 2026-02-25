@@ -4,13 +4,13 @@ GitHub GraphQL API v4 のスキーマから各言語のネイティブ型定義�
 
 | 言語 | ディレクトリ | 生成物 |
 |---|---|---|
-| Emacs Lisp | ルート (`seirogan.el`) | EIEIO `defclass` |
-| Rust | `seirogan-rs/` | `struct` / `enum` / `trait` |
-| TypeScript | `seirogan-ts/` | `interface` / `enum` / `type` |
+| Emacs Lisp | `elisp/` | EIEIO `defclass` |
+| Rust | `rust/` | `struct` / `enum` / `trait` |
+| TypeScript | `typescript/` | `interface` / `enum` / `type` |
 
 ---
 
-## Emacs Lisp 版 (seirogan.el)
+## Emacs Lisp 版 (elisp/)
 
 GitHub GraphQL API v4 のスキーマから EIEIO クラスを自動生成する Emacs Lisp パッケージ。
 
@@ -196,7 +196,7 @@ M-x seirogan-generate-from-file
 ## ファイル構成
 
 ```
-seirogan.el/
+elisp/
 ├── seirogan.el           ... メインエントリポイント
 ├── seirogan-http.el      ... HTTP 通信・認証
 ├── seirogan-schema.el    ... スキーマ解析・型参照解決
@@ -212,6 +212,7 @@ seirogan.el/
 ## テスト
 
 ```bash
+cd elisp
 emacs --batch -L . -L test -l ert \
   -l seirogan-types-test \
   -l seirogan-schema-test \
@@ -228,7 +229,7 @@ M-x ert RET "seirogan" RET
 
 ---
 
-## Rust 版 (seirogan-rs)
+## Rust 版 (rust/)
 
 GitHub GraphQL スキーマから Rust の型定義（`struct` / `enum` / `trait`）を自動生成する CLI ツール。
 
@@ -246,22 +247,22 @@ GitHub GraphQL スキーマから Rust の型定義（`struct` / `enum` / `trait
 ### 使い方
 
 ```bash
-cd seirogan-rs
+cd rust
 
 # 対話的にスキーマバージョンを選択して生成
 cargo run
 
 # ローカルファイルから生成
-cargo run -- --file ../test/fixtures/mini-schema.json
+cargo run -- --file ../elisp/test/fixtures/mini-schema.json
 
 # 出力先を指定
-cargo run -- --file ../test/fixtures/mini-schema.json --output my_types.rs
+cargo run -- --file ../elisp/test/fixtures/mini-schema.json --output my_types.rs
 ```
 
 ### テスト
 
 ```bash
-cd seirogan-rs
+cd rust
 cargo test
 ```
 
@@ -275,7 +276,7 @@ export GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
 
 ---
 
-## TypeScript 版 (seirogan-ts)
+## TypeScript 版 (typescript/)
 
 GitHub GraphQL スキーマから TypeScript の型定義（`interface` / `enum` / `type`）を自動生成する CLI ツール。
 
@@ -293,23 +294,23 @@ GitHub GraphQL スキーマから TypeScript の型定義（`interface` / `enum`
 ### 使い方
 
 ```bash
-cd seirogan-ts
+cd typescript
 npm install
 
 # 対話的にスキーマバージョンを選択して生成
 npx tsx src/main.ts
 
 # ローカルファイルから生成
-npx tsx src/main.ts --file ../test/fixtures/mini-schema.json
+npx tsx src/main.ts --file ../elisp/test/fixtures/mini-schema.json
 
 # 出力先を指定
-npx tsx src/main.ts --file ../test/fixtures/mini-schema.json --output my_types.ts
+npx tsx src/main.ts --file ../elisp/test/fixtures/mini-schema.json --output my_types.ts
 ```
 
 ### テスト
 
 ```bash
-cd seirogan-ts
+cd typescript
 npm test
 ```
 
@@ -331,7 +332,7 @@ export GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
 
 ### テストフィクスチャ
 
-`test/fixtures/mini-schema.json` を 3 言語で共有しています。SCALAR、ENUM、INTERFACE、UNION、OBJECT、INPUT_OBJECT の全 6 種を含むミニマルなスキーマです。
+`elisp/test/fixtures/mini-schema.json` を 3 言語で共有しています。SCALAR、ENUM、INTERFACE、UNION、OBJECT、INPUT_OBJECT の全 6 種を含むミニマルなスキーマです。
 
 ## ライセンス
 

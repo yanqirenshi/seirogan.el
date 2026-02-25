@@ -8,7 +8,7 @@ import { generateAll } from "../src/codegen.js";
 
 function loadAndFilter() {
   const jsonStr = readFileSync(
-    resolve(__dirname, "../../test/fixtures/mini-schema.json"),
+    resolve(__dirname, "../../elisp/test/fixtures/mini-schema.json"),
     "utf-8",
   );
   const types = parseSchema(jsonStr);

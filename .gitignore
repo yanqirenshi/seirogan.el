@@ -1,7 +1,7 @@
 # 自動生成ファイル
 generated/
-seirogan-rs/generated/
-seirogan-ts/generated/
+rust/generated/
+typescript/generated/
 
 # Emacs バックアップ
 *~
@@ -15,8 +15,8 @@ seirogan-ts/generated/
 *.tar
 
 # Rust
-seirogan-rs/target/
+rust/target/
 
 # TypeScript / Node.js
-seirogan-ts/node_modules/
-seirogan-ts/dist/
+typescript/node_modules/
+typescript/dist/

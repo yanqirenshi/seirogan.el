@@ -227,7 +227,7 @@ mod tests {
     use super::*;
 
     fn load_mini_schema() -> Vec<Value> {
-        let json_str = include_str!("../../test/fixtures/mini-schema.json");
+        let json_str = include_str!("../../elisp/test/fixtures/mini-schema.json");
         parse_schema(json_str).unwrap()
     }
 

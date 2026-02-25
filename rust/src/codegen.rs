@@ -530,7 +530,7 @@ mod tests {
     use crate::schema;
 
     fn load_and_filter() -> Vec<Value> {
-        let json_str = include_str!("../../test/fixtures/mini-schema.json");
+        let json_str = include_str!("../../elisp/test/fixtures/mini-schema.json");
         let types = schema::parse_schema(json_str).unwrap();
         schema::filter_introspection(types)
     }

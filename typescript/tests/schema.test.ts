@@ -18,7 +18,7 @@ import {
 
 function loadMiniSchema() {
   const jsonStr = readFileSync(
-    resolve(__dirname, "../../test/fixtures/mini-schema.json"),
+    resolve(__dirname, "../../elisp/test/fixtures/mini-schema.json"),
     "utf-8",
   );
   return parseSchema(jsonStr);
